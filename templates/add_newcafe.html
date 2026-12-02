@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Add a cafe{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>Add a cafe</h1>
+  <p>Fill in what you know. It appears on the home page as soon as you save.</p>
+</section>
+
+<form class="form" action="{{ url_for('add_new_cafe') }}" method="post">
+  <label for="name">Cafe name</label>
+  <input id="name" name="cafe-name" type="text" required>
+
+  <label for="map_url">Google Maps link</label>
+  <input id="map_url" name="map_url" type="url" placeholder="https://maps.google.com/..." required>
+
+  <label for="img_url">Image link</label>
+  <input id="img_url" name="img_url" type="url" placeholder="https://..." required>
+
+  <label for="location">Area</label>
+  <input id="location" name="location" type="text" placeholder="e.g. Peckham" required>
+
+  <label for="has_sockets">Power sockets</label>
+  <select id="has_sockets" name="has_sockets">
+    <option value="yes">0</option>
+    <option value="no">1</option>
+  </select>
+
+  <label for="has_toilet">Restroom</label>
+  <select id="has_toilet" name="has_toilet">
+    <option value="yes">0</option>
+    <option value="no">1</option>
+  </select>
+
+  <label for="has_wifi">Wifi</label>
+  <select id="has_wifi" name="has_wifi">
+    <option value="yes">0</option>
+    <option value="no">1</option>
+  </select>
+
+  <label for="can_take_calls">Okay to take calls</label>
+  <select id="can_take_calls" name="can_take_calls">
+    <option value="yes">0</option>
+    <option value="no">1</option>
+  </select>
+
+  <label for="seats">Number of seats</label>
+  <select id="seats" name="seats">
+    <option>0-10</option>
+    <option>10-20</option>
+    <option>20-30</option>
+    <option>30-40</option>
+    <option>40-50</option>
+    <option>50+</option>
+  </select>
+
+  <label for="coffee_price">Coffee price</label>
+  <input id="coffee_price" name="coffee_price" type="text" placeholder="£2.75" required>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-solid">Save cafe</button>
+  </div>
+</form>
+{% endblock %}

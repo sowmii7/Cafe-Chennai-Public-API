@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&q=70"
+       alt="A cup of coffee beside a sack of coffee beans" class="hero-img">
+  <div class="hero-text">
+    <h1>Find a calm place to work over coffee</h1>
+    <p>Browse cafes with wifi, sockets and seating details. Tap or hover a card to see the full picture.</p>
+  </div>
+</section>
+
+{% if cafes %}
+<section class="card-grid" aria-label="Cafes" {% if searched %}data-auto-flip{% endif %}>
+
+  {% for cafe in cafes %}
+  <article class="flip-card" tabindex="0" aria-label="{{ cafe.name }}, tap to flip">
+    <div class="flip-inner">
+
+      <!-- FRONT -->
+      <div class="card-face card-front">
+        <img src="{{ cafe.img_url }}" alt="Inside {{ cafe.name }}" loading="lazy">
+        <h2 class="card-title">{{ cafe.name }}</h2>
+      </div>
+
+      <!-- BACK -->
+      <div class="card-face card-back">
+        <h2 class="card-title">{{ cafe.name }}</h2>
+        <p class="card-location">{{ cafe.location }}</p>
+
+        <dl class="details">
+          <div><dt>Coffee</dt><dd>{{ cafe.coffee_price }}</dd></div>
+          <div><dt>Seats</dt><dd>{{ cafe.seats }}</dd></div>
+        </dl>
+
+        <ul class="amenities">
+          <li class="{{ 'yes' if cafe.has_sockets else 'no' }}">
+            <span aria-hidden="true">{{ '✓' if cafe.has_sockets else '✕' }}</span> Sockets
+            <span class="sr-only">{{ 'available' if cafe.has_sockets else 'not available' }}</span>
+          </li>
+          <li class="{{ 'yes' if cafe.has_toilet else 'no' }}">
+            <span aria-hidden="true">{{ '✓' if cafe.has_toilet else '✕' }}</span> Toilet
+            <span class="sr-only">{{ 'available' if cafe.has_toilet else 'not available' }}</span>
+          </li>
+          <li class="{{ 'yes' if cafe.has_wifi else 'no' }}">
+            <span aria-hidden="true">{{ '✓' if cafe.has_wifi else '✕' }}</span> Wifi
+            <span class="sr-only">{{ 'available' if cafe.has_wifi else 'not available' }}</span>
+          </li>
+          <li class="{{ 'yes' if cafe.can_take_calls else 'no' }}">
+            <span aria-hidden="true">{{ '✓' if cafe.can_take_calls else '✕' }}</span> Calls
+            <span class="sr-only">{{ 'allowed' if cafe.can_take_calls else 'not allowed' }}</span>
+          </li>
+        </ul>
+
+        <div class="card-actions">
+          <a class="btn btn-outline" href="{{ cafe.map_url }}" target="_blank" rel="noopener">Google Map</a>
+          <a class="btn btn-solid" href="{{url_for('update_price', cafe_id=cafe.id)}}">Update price</a>
+          <a class="btn btn-danger" href="{{url_for('delete_cafe', cafe_id=cafe.id)}}">Delete cafe</a>
+        </div>
+      </div>
+
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<section class="empty">
+  <h2>No cafes yet</h2>
+  <p>Add the first one and it will show up here.</p>
+  <a class="btn btn-solid" href="{{url_for('add_new_cafe')}}">Add a cafe</a>
+</section>
+{% endif %}
+{% endblock %}

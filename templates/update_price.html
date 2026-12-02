@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Update price{% endblock %}
+
+{% block content %}
+<section class="page-head center">
+  <h1>Update coffee price</h1>
+  <p>{{ cafe.name }}, {{ cafe.location }}</p>
+</section>
+
+<form class="inline-form" action="{{ url_for('update_price', cafe_id=cafe.id) }}" method="post">
+  <label for="new_price">New price</label>
+  <input id="new_price" name="new_price" type="text" value="{{ cafe.coffee_price }}" placeholder="£2.75" required>
+  <button type="submit" class="btn btn-solid">Save price</button>
+</form>
+
+{% if error %}
+<p class="alert" role="alert">{{ error }}</p>
+{% endif %}
+
+<p class="center"><a href="{{ url_for('home') }}">Cancel and go back</a></p>
+{% endblock %}

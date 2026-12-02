@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Delete cafe{% endblock %}
+
+{% block content %}
+<section class="page-head center">
+  <h1>Delete cafe</h1>
+  {% if cafe %}<p>You are about to remove <strong>{{ cafe.name }}</strong>. This cannot be undone.</p>{% endif %}
+</section>
+
+<form class="inline-form" action="{{ url_for('delete_cafe', cafe_id=cafe.id) if cafe else '' }}" method="post">
+  <label for="api_key">Enter the API key</label>
+  <input id="api_key" name="api_key" type="password" autocomplete="off" required>
+  <button type="submit" class="btn btn-danger-solid">Delete cafe</button>
+</form>
+
+{% if error %}
+<p class="alert" role="alert">{{ error }}</p>
+{% endif %}
+
+<p class="center"><a href="{{ url_for('home') }}">Cancel and go back</a></p>
+{% endblock %}
