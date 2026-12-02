@@ -6,6 +6,7 @@ from rapidfuzz import fuzz
 import os
 import re
 from dotenv import load_dotenv
+import hmac
 
 
 class Base(DeclarativeBase):
@@ -17,6 +18,7 @@ app = Flask(__name__)
 load_dotenv()
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("DBI_URI", 'sqlite:///cafe.db')
 app.config["SECRET_KEY"] = os.environ.get('SECRET_KEY')
+app.config["API_SECRET_KEY"] = os.environ.get('API_SECRET_KEY')
 
 db = SQLAlchemy(model_class= Base)
 
@@ -204,19 +206,20 @@ def patch_new_price(cafe_id):
 
 @app.route("/report-closed/<int:cafe_id>", methods=["DELETE"])
 def delete_cafe_server(cafe_id):
-    api_key = request.args.get("api-key")
-    if api_key == os.environ.get("SECRET_KEY"):
-        try:
-            cafe = db.get(Cafes, cafe_id)
-        except AttributeError:
-            return jsonify(error={"Not Found": "Sorry a cafe with that id was not found in the database."}), 404
-        else:
-            db.session.delete(cafe)
-            db.session.commit()
-            return jsonify(response={"success": "Successfully deleted the cafe from the database."}), 200
-    else:
-        return jsonify(error={"Forbidden": "Sorry, that's not allowed. Make sure you have the correct api_key."}), 403
+    api_key = request.args.get("api-key", '')
+    expected_key = os.environ.get("API_SECRET_KEY", "")
 
+    # Reject if the server has no key set, or the key doesn't match
+    if not expected_key or not hmac.compare_digest(api_key, expected_key):
+        return jsonify(error={"Forbidden": "Sorry, that's not allowed. Make sure you have the correct api-key."}), 403
+
+    cafe = db.session.get(Cafes, cafe_id)
+    if not cafe:
+        return jsonify(error={"Not Found": "Sorry, a cafe with that id was not found in the database."}), 404
+
+    db.session.delete(cafe)
+    db.session.commit()
+    return jsonify(response={"success": "Successfully deleted the cafe from the database."}), 200
 
 
 if __name__ == "__main__":
