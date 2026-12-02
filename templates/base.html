@@ -15,6 +15,7 @@
       <a class="brand" href="{{ url_for('home') }}">Cafes in Chennai <span aria-hidden="true">&#9749;</span></a>
       <nav class="nav" aria-label="Main">
         <a href="{{ url_for('home') }}">Home</a>
+        <a href="https://cafe-in-chennai.docs.buildwithfern.com/">API Documentation</a>
         <a href="{{url_for('add_new_cafe')}}">New cafe</a>
         <form class="search" action="{{ url_for('search') }}" method="get" role="search">
           <input type="search" name="q" placeholder="Search by name or area" aria-label="Search cafes">
