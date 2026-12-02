@@ -24,10 +24,11 @@ theme:
   page-actions: toolbar
   footer-nav: minimal
 logo:
-  dark: docs/assets/logo-dark.png
+  dark: assets/coffee-logo-30bb613d.png
   light: docs/assets/logo-light.png
   height: 20
-favicon: docs/assets/favicon.svg
+  href: https://cafe-chennai-public-api-1.onrender.com/
+favicon: assets/coffee-logo-30bb613d.png
 css:
   - styles.css
   - docs/assets/onboarding-theme.css
