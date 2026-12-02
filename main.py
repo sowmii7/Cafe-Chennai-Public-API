@@ -5,6 +5,8 @@ from sqlalchemy import Integer, String, Boolean
 from rapidfuzz import fuzz
 import os
 import re
+from dotenv import load_dotenv
+
 
 class Base(DeclarativeBase):
     pass
@@ -12,8 +14,8 @@ class Base(DeclarativeBase):
 app = Flask(__name__)
 
 
-
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///cafe.db'
+load_dotenv()
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("DBI_URI", 'sqlite:///cafe.db')
 app.config["SECRET_KEY"] = os.environ.get('SECRET_KEY')
 
 db = SQLAlchemy(model_class= Base)
@@ -22,8 +24,6 @@ db.init_app(app)
 
 def normalize(text):
     return re.sub(r'[^a-z0-9]', '', text.lower())
-
-
 
 
 class Cafes(db.Model):
