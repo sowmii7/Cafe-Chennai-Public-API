@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://schema.buildwithfern.dev/docs-yml.json
+
+instances:
+  - url: cafe-in-chennai.docs.buildwithfern.com
+title: Cafe in Chennai | Documentation
+layout:
+  searchbar-placement: header
+  page-width: full
+navigation:
+  - api: Coffee website
+    slug: coffee-website
+    flattened: true
+colors:
+  accent-primary:
+    light: "#B0C4B0"
+    dark: "#4ADE80"
+  background:
+    light: "#F8FBFE"
+    dark: "#01060C"
+  border:
+    light: "#CAD0D8"
+    dark: "#272D35"
+theme:
+  page-actions: toolbar
+  footer-nav: minimal
+logo:
+  dark: docs/assets/logo-dark.png
+  light: docs/assets/logo-light.png
+  height: 20
+favicon: docs/assets/favicon.svg
+css:
+  - styles.css
+  - docs/assets/onboarding-theme.css
+typography:
+  headingsFont:
+    name: Inter
+  bodyFont:
+    name: Inter

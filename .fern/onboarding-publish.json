@@ -1,0 +1,10 @@
+{
+  "desiredContentHash": "eab57bb776fe4bd98c02db2d814925737f5cbb56dcb11e8ae483f3e8a94c4542",
+  "docsUrl": "https://cafe-in-chennai.docs.buildwithfern.com",
+  "starter": {
+    "repoOwner": "fern-api",
+    "repoName": "docs-starter-internal",
+    "commitSha": "572bf89d934c52de747c1fad185136827eeb0ce7",
+    "label": "2026-11-19-layout3-centered-tabs"
+  }
+}

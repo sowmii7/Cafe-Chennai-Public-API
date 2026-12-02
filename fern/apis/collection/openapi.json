@@ -1,0 +1,104 @@
+{
+  "info": {
+    "title": "Coffee website",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/get_all_cafes": {
+      "get": {
+        "summary": "Get all cafes",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getGet_all_cafes",
+        "x-fern-sdk-method-name": "Get all cafes"
+      }
+    },
+    "/update-price/1": {
+      "patch": {
+        "summary": "update price",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "new_price",
+            "schema": {
+              "type": "integer"
+            },
+            "example": "170"
+          }
+        ],
+        "operationId": "patchUpdate-price1",
+        "x-fern-sdk-method-name": "update price"
+      }
+    },
+    "/report-closed/2": {
+      "delete": {
+        "summary": "delete cafe",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "api-key",
+            "schema": {
+              "type": "string"
+            },
+            "example": "sklgjlkfjagdjg"
+          }
+        ],
+        "operationId": "deleteReport-closed2",
+        "x-fern-sdk-method-name": "delete cafe"
+      }
+    },
+    "/search_by_location": {
+      "get": {
+        "summary": "search by location",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "loc",
+            "schema": {
+              "type": "string"
+            },
+            "example": "mylapore"
+          }
+        ],
+        "operationId": "getSearch_by_location",
+        "x-fern-sdk-method-name": "search by location"
+      }
+    },
+    "/get_cafe/thebrewroom": {
+      "get": {
+        "summary": "Get a cafe",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getGet_cafeThebrewroom",
+        "x-fern-sdk-method-name": "Get a cafe"
+      }
+    }
+  },
+  "openapi": "3.1.0",
+  "servers": [
+    {
+      "url": "https://cafe-chennai-public-api.onrender.com"
+    }
+  ]
+}
